@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Groups &amp; Segments Blueprint | The Invisible Pen</title>
+<style>
+  :root {
+    --coral: #E8735A; --navy: #1a1a2e; --cream: #faf8f5; --gold: #c9a84c;
+    --green: #4a9e6e; --yellow: #d4a843; --red: #c0392b;
+    --light-coral: #fdf0ed; --light-gold: #fdf8ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+  .header { background: var(--navy); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .header h1 { color: #fff; font-size: 1.4rem; font-weight: 400; }
+  .header .brand { color: var(--coral); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .nav-back { display: block; max-width: 820px; margin: 16px auto -8px; padding: 0 24px; }
+  .nav-back a { color: var(--coral); text-decoration: none; font-size: 0.85rem; }
+  .nav-back a:hover { text-decoration: underline; }
+  .container { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; }
+  .page-title { font-size: 1.8rem; color: var(--navy); margin-bottom: 6px; }
+  .page-subtitle { color: var(--coral); font-size: 1rem; margin-bottom: 32px; font-style: italic; }
+  .section { background: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 28px; border: 1px solid #e8e4df; }
+  .section-title { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; display: inline-block; }
+  .section-desc { font-size: 0.9rem; color: #666; margin: 10px 0 20px; }
+  .callout { background: var(--light-gold); border-left: 4px solid var(--gold); border-radius: 6px; padding: 14px 18px; font-size: 0.88rem; margin-bottom: 20px; }
+  .callout strong { color: #8a6d1b; }
+  .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .approach-card { border: 2px solid #e8e4df; border-radius: 8px; padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .approach-card:hover { border-color: var(--coral); }
+  .approach-card.selected { border-color: var(--coral); background: var(--light-coral); }
+  .approach-card h4 { font-size: 1.02rem; margin-bottom: 6px; }
+  .approach-card p { font-size: 0.84rem; color: #666; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+  .chip { padding: 7px 14px; border: 2px solid #e8e4df; border-radius: 20px; background: #fff; cursor: pointer; font-size: 0.85rem; font-family: inherit; transition: all 0.2s; }
+  .chip:hover { border-color: var(--coral); }
+  .chip.active { background: var(--coral); color: #fff; border-color: var(--coral); }
+  .add-row { display: flex; gap: 8px; margin-top: 12px; }
+  .add-row input { flex: 1; padding: 10px 12px; border: 2px solid #e8e4df; border-radius: 6px; font-size: 0.95rem; font-family: inherit; }
+  .add-row input:focus { outline: none; border-color: var(--coral); }
+  .add-row button { padding: 10px 18px; background: var(--navy); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .group-list { margin-top: 8px; }
+  .group-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: var(--light-coral); border-radius: 6px; margin-bottom: 8px; border-left: 4px solid var(--coral); }
+  .group-row .g-name { font-size: 0.95rem; }
+  .group-row .g-name small { display: block; color: #888; font-size: 0.78rem; }
+  .group-row button { background: none; border: none; color: var(--red); cursor: pointer; font-size: 1.1rem; padding: 0 6px; }
+  .empty-state { color: #999; font-style: italic; text-align: center; padding: 16px; }
+  .output { background: var(--navy); color: #f5f3f0; border-radius: 8px; padding: 22px 24px; margin-top: 8px; font-size: 0.92rem; line-height: 1.7; }
+  .output h4 { color: var(--coral); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 6px; }
+  .output h4:first-child { margin-top: 0; }
+  .output ul { margin-left: 18px; }
+  .output li { margin-bottom: 3px; }
+  .action-bar { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn-primary { padding: 12px 28px; background: var(--coral); color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  .btn-primary:hover { background: #d4604a; }
+  .btn-secondary { padding: 12px 28px; background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  .btn-secondary:hover { background: var(--navy); color: #fff; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 100; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .print-btn { display: block; margin: 0 auto; padding: 14px 40px; background: var(--coral); color: #fff; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .print-btn:hover { background: #d4604a; }
+  @media print {
+    .header { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-btn, .nav-back, .add-row, .action-bar button, .group-row button, .chip-row { display: none; }
+    .output { background: #f5f5f5 !important; color: #000 !important; border: 1px solid #ccc; }
+    .output h4 { color: #333 !important; }
+    body { background: #fff; }
+    .section { break-inside: avoid; border: 1px solid #ccc; }
+    .toast { display: none; }
+  }
+  @media (max-width: 600px) {
+    .approach-grid { grid-template-columns: 1fr; }
+    .header { padding: 16px 20px; flex-direction: column; gap: 6px; }
+    .container { padding: 20px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">The Invisible Pen</div>
+  <h1>Mailerlite for Authors</h1>
+</div>
+<div class="nav-back"><a href="index.html">&larr; All worksheets</a></div>
+
+<div class="container">
+  <h2 class="page-title">Groups &amp; Segments Blueprint</h2>
+  <p class="page-subtitle">Lesson 3 Worksheet &mdash; Decide how your subscribers are organized before you have thousands of them.</p>
+
+  <div class="section">
+    <div class="callout">
+      <strong>Groups vs. Segments:</strong> A <em>group</em> is a label you (or a signup form) attach to a subscriber &mdash; like a folder they're placed in. A <em>segment</em> is a saved filter that pulls people automatically based on behavior (opened, clicked, joined after a date). Plan your groups by hand; let segments do the math.
+  </div>
+
+    <h3 class="section-title">Step 1 &mdash; Your List Structure</h3>
+    <p class="section-desc">How many pen names will this account serve? This decides your whole structure.</p>
+    <div class="approach-grid">
+      <div class="approach-card" data-approach="single" onclick="setApproach('single')">
+        <h4>One Pen Name</h4>
+        <p>A single author brand. Use groups for series, sources, and engagement &mdash; simplest to run.</p>
+      </div>
+      <div class="approach-card" data-approach="multi" onclick="setApproach('multi')">
+        <h4>Multiple Pen Names</h4>
+        <p>Several brands in one account. Use a top-level group per pen name, then sub-groups inside each.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Step 2 &mdash; Build Your Groups</h3>
+    <p class="section-desc">Tap a suggested group to add it, or type your own. Aim for a handful that earn their keep &mdash; not dozens.</p>
+
+    <label style="font-size:0.85rem;color:#666;">Suggested &mdash; by source (where they signed up):</label>
+    <div class="chip-row" id="chips-source"></div>
+    <label style="font-size:0.85rem;color:#666;">Suggested &mdash; by interest (series / pen name):</label>
+    <div class="chip-row" id="chips-interest"></div>
+    <label style="font-size:0.85rem;color:#666;">Suggested &mdash; by engagement:</label>
+    <div class="chip-row" id="chips-engage"></div>
+
+    <div class="add-row">
+      <input type="text" id="customGroup" placeholder="Add your own group (e.g. ARC Team, Cornsilk Hollow readers)" onkeydown="if(event.key==='Enter'){addCustom();}">
+      <button onclick="addCustom()">+ Add</button>
+    </div>
+
+    <div class="group-list" id="groupList"></div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Step 3 &mdash; Your Segments (auto-filters)</h3>
+    <p class="section-desc">These don't need building by hand &mdash; tick the saved filters you'll want. Mailerlite updates them automatically.</p>
+    <div class="chip-row" id="chips-segment"></div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Your Blueprint</h3>
+    <p class="section-desc">Set this up in Mailerlite under <em>Subscribers &rarr; Groups</em> and <em>Segments</em>. Print or copy it as your build checklist.</p>
+    <div id="outputWrap"><p class="empty-state">Pick a structure and add a few groups to generate your blueprint.</p></div>
+    <div class="action-bar" id="actionBar" style="display:none">
+      <button class="btn-primary" onclick="copyOutput()">Copy Blueprint</button>
+      <button class="btn-secondary" onclick="window.print()">Print Worksheet</button>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">Print This Worksheet</button>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+let approach = null;
+const groups = [];
+const segments = new Set();
+
+const SUGGESTIONS = {
+  source: ['Back matter (in-book link)', 'Newsletter swaps', 'Group promos (BookFunnel/StoryOrigin)', 'Website / landing page', 'Social media', 'Live events / in person'],
+  interest: ['New releases', 'ARC / Review team', 'Series A readers', 'Series B readers'],
+  engage: ['Super-fans (always open)', 'VIP / launch crew'],
+};
+const SEGMENTS = [
+  'Opened in last 90 days (active)',
+  'Never opened (clean-up candidates)',
+  'Clicked a buy link recently (warm buyers)',
+  'Joined in last 30 days (new — still in welcome)',
+  'On free magnet but never bought',
+];
+
+function renderChips() {
+  ['source','interest','engage'].forEach(cat => {
+    const el = document.getElementById('chips-' + cat);
+    el.innerHTML = '';
+    SUGGESTIONS[cat].forEach(name => {
+      const b = document.createElement('button');
+      const active = groups.some(g => g.name === name);
+      b.className = 'chip' + (active ? ' active' : '');
+      b.textContent = (active ? '✓ ' : '+ ') + name;
+      b.onclick = () => toggleGroup(name, cat);
+      el.appendChild(b);
+    });
+  });
+  const seg = document.getElementById('chips-segment');
+  seg.innerHTML = '';
+  SEGMENTS.forEach(name => {
+    const b = document.createElement('button');
+    const active = segments.has(name);
+    b.className = 'chip' + (active ? ' active' : '');
+    b.textContent = (active ? '✓ ' : '+ ') + name;
+    b.onclick = () => { active ? segments.delete(name) : segments.add(name); renderChips(); buildOutput(); };
+    seg.appendChild(b);
+  });
+}
+
+const catLabel = { source: 'Source', interest: 'Interest', engage: 'Engagement', custom: 'Custom' };
+
+function toggleGroup(name, cat) {
+  const i = groups.findIndex(g => g.name === name);
+  if (i >= 0) groups.splice(i, 1);
+  else groups.push({ name, cat });
+  renderChips(); renderGroups(); buildOutput();
+}
+
+function addCustom() {
+  const input = document.getElementById('customGroup');
+  const name = input.value.trim();
+  if (!name) return;
+  if (!groups.some(g => g.name === name)) groups.push({ name, cat: 'custom' });
+  input.value = '';
+  renderChips(); renderGroups(); buildOutput();
+}
+
+function removeGroup(name) {
+  const i = groups.findIndex(g => g.name === name);
+  if (i >= 0) groups.splice(i, 1);
+  renderChips(); renderGroups(); buildOutput();
+}
+
+function renderGroups() {
+  const list = document.getElementById('groupList');
+  if (groups.length === 0) { list.innerHTML = '<p class="empty-state">No groups yet. Add a few above.</p>'; return; }
+  list.innerHTML = '';
+  groups.forEach(g => {
+    const row = document.createElement('div');
+    row.className = 'group-row';
+    row.innerHTML = `<div class="g-name">${g.name}<small>${catLabel[g.cat]} group</small></div>`;
+    const btn = document.createElement('button');
+    btn.textContent = '✕';
+    btn.title = 'Remove';
+    btn.onclick = () => removeGroup(g.name);
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+function setApproach(a) {
+  approach = a;
+  document.querySelectorAll('.approach-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.approach === a);
+  });
+  buildOutput();
+}
+
+function buildOutput() {
+  const wrap = document.getElementById('outputWrap');
+  const bar = document.getElementById('actionBar');
+  if (!approach && groups.length === 0) {
+    wrap.innerHTML = '<p class="empty-state">Pick a structure and add a few groups to generate your blueprint.</p>';
+    bar.style.display = 'none';
+    return;
+  }
+
+  let html = '<div class="output" id="outputText">';
+  html += '<h4>Structure</h4>';
+  html += approach === 'multi'
+    ? 'Multiple pen names &mdash; create a top-level group per pen name, and nest the groups below inside whichever pen name they belong to. Tag every signup form with both the pen-name group and a source group.'
+    : (approach === 'single'
+        ? 'One pen name &mdash; a flat set of groups. Tag every signup form with a source group at minimum.'
+        : 'No structure chosen yet.');
+
+  if (groups.length) {
+    const byCat = {};
+    groups.forEach(g => { (byCat[g.cat] = byCat[g.cat] || []).push(g.name); });
+    html += '<h4>Groups to create</h4><ul>';
+    ['source','interest','engage','custom'].forEach(cat => {
+      if (byCat[cat]) byCat[cat].forEach(n => { html += `<li>${n} <em style="color:#9aa;">(${catLabel[cat]})</em></li>`; });
+    });
+    html += '</ul>';
+  }
+
+  if (segments.size) {
+    html += '<h4>Segments to save</h4><ul>';
+    segments.forEach(s => { html += `<li>${s}</li>`; });
+    html += '</ul>';
+  }
+
+  html += '<h4>Golden rule</h4>Only create a group if you would actually send a different email to it. Everything else can be a segment you filter on the fly.';
+  html += '</div>';
+  wrap.innerHTML = html;
+  bar.style.display = 'flex';
+}
+
+function copyOutput() {
+  const el = document.getElementById('outputText');
+  if (!el) return;
+  navigator.clipboard.writeText(el.innerText).then(showToast).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = el.innerText; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast();
+  });
+}
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+renderChips();
+renderGroups();
+</script>
+</body>
+</html>

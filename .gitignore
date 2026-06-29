@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# LibreOffice / preview artifacts
+.~lock.*#
+*.tmp
+lu*.tmp
+
+# Local PDF previews (worksheets are the source of truth)
+*.pdf

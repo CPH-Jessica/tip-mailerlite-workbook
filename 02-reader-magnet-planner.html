@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reader Magnet Planner | The Invisible Pen</title>
+<style>
+  :root {
+    --coral: #E8735A; --navy: #1a1a2e; --cream: #faf8f5; --gold: #c9a84c;
+    --green: #4a9e6e; --yellow: #d4a843; --red: #c0392b;
+    --light-coral: #fdf0ed; --light-gold: #fdf8ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+  .header { background: var(--navy); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .header h1 { color: #fff; font-size: 1.4rem; font-weight: 400; }
+  .header .brand { color: var(--coral); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .nav-back { display: block; max-width: 820px; margin: 16px auto -8px; padding: 0 24px; }
+  .nav-back a { color: var(--coral); text-decoration: none; font-size: 0.85rem; }
+  .nav-back a:hover { text-decoration: underline; }
+  .container { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; }
+  .page-title { font-size: 1.8rem; color: var(--navy); margin-bottom: 6px; }
+  .page-subtitle { color: var(--coral); font-size: 1rem; margin-bottom: 32px; font-style: italic; }
+  .section { background: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 28px; border: 1px solid #e8e4df; }
+  .section-title { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; display: inline-block; }
+  .section-desc { font-size: 0.9rem; color: #666; margin: 10px 0 20px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { margin-bottom: 4px; }
+  .form-group label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 6px; }
+  .form-group select, .form-group input, .form-group textarea { width: 100%; padding: 10px 12px; border: 2px solid #e8e4df; border-radius: 6px; font-size: 1rem; font-family: inherit; background: #fff; }
+  .form-group textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+  .form-group select:focus, .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--coral); }
+  .magnet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .magnet-card { border: 2px solid #e8e4df; border-radius: 8px; padding: 16px; cursor: pointer; transition: all 0.2s; background: #fff; }
+  .magnet-card:hover { border-color: var(--coral); }
+  .magnet-card.selected { border-color: var(--coral); background: var(--light-coral); }
+  .magnet-card h4 { font-size: 1rem; margin-bottom: 4px; color: var(--navy); }
+  .magnet-card p { font-size: 0.82rem; color: #666; }
+  .magnet-card .effort { display: inline-block; margin-top: 8px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; padding: 2px 8px; border-radius: 3px; }
+  .effort-low { background: #e8f5e9; color: #2e7d32; }
+  .effort-med { background: var(--light-gold); color: #8a6d1b; }
+  .effort-high { background: #fce4ec; color: var(--red); }
+  .recommend { background: var(--light-gold); border: 1px solid var(--gold); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: 0.9rem; display: none; }
+  .recommend strong { color: #8a6d1b; }
+  .output { background: var(--navy); color: #f5f3f0; border-radius: 8px; padding: 22px 24px; margin-top: 16px; white-space: pre-wrap; font-family: 'Georgia', serif; font-size: 0.95rem; line-height: 1.7; }
+  .output .field-label { color: var(--coral); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin: 14px 0 2px; }
+  .output .field-label:first-child { margin-top: 0; }
+  .action-bar { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .btn-primary { padding: 12px 28px; background: var(--coral); color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .btn-primary:hover { background: #d4604a; }
+  .btn-secondary { padding: 12px 28px; background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+  .btn-secondary:hover { background: var(--navy); color: #fff; }
+  .empty-state { color: #999; font-style: italic; text-align: center; padding: 20px; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 100; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .print-btn { display: block; margin: 0 auto; padding: 14px 40px; background: var(--coral); color: #fff; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .print-btn:hover { background: #d4604a; }
+  @media print {
+    .header { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-btn, .nav-back, .action-bar, .magnet-card { -webkit-print-color-adjust: exact; }
+    .print-btn, .nav-back, .action-bar button { display: none; }
+    .output { background: #f5f5f5 !important; color: #000 !important; border: 1px solid #ccc; }
+    .output .field-label { color: #333 !important; }
+    body { background: #fff; }
+    .section { break-inside: avoid; border: 1px solid #ccc; }
+    .toast { display: none; }
+  }
+  @media (max-width: 600px) {
+    .form-grid, .magnet-grid { grid-template-columns: 1fr; }
+    .header { padding: 16px 20px; flex-direction: column; gap: 6px; }
+    .container { padding: 20px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">The Invisible Pen</div>
+  <h1>Mailerlite for Authors</h1>
+</div>
+<div class="nav-back"><a href="index.html">&larr; All worksheets</a></div>
+
+<div class="container">
+  <h2 class="page-title">Reader Magnet Planner</h2>
+  <p class="page-subtitle">Lesson 2 Worksheet &mdash; Pick the freebie that converts, then generate signup copy you can paste straight into Mailerlite.</p>
+
+  <div class="section">
+    <h3 class="section-title">Step 1 &mdash; Your Book</h3>
+    <p class="section-desc">A few details so we can recommend the right kind of magnet and write your copy.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="penName">Pen name</label>
+        <input type="text" id="penName" placeholder="e.g. Constance Ruth Clark" oninput="buildOutput()">
+      </div>
+      <div class="form-group">
+        <label for="genre">Genre</label>
+        <select id="genre" onchange="onGenreChange()">
+          <option value="">-- Select --</option>
+          <option value="small-town">Small-Town / Contemporary Romance</option>
+          <option value="billionaire">Billionaire / Contemporary Romance</option>
+          <option value="romantasy">Romantasy / Fantasy Romance</option>
+          <option value="dark">Dark / Mafia Romance</option>
+          <option value="clean">Clean / Sweet Romance</option>
+          <option value="suspense">Romantic Suspense</option>
+          <option value="other">Other Fiction</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="seriesStatus">How many books do you have published?</label>
+        <select id="seriesStatus" onchange="recommend()">
+          <option value="">-- Select --</option>
+          <option value="none">None yet (pre-launch)</option>
+          <option value="one">One standalone / first in series</option>
+          <option value="few">2&ndash;4 books</option>
+          <option value="many">5+ books / multiple series</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="seriesName">Series or world name (optional)</label>
+        <input type="text" id="seriesName" placeholder="e.g. Cornsilk Hollow" oninput="buildOutput()">
+      </div>
+    </div>
+    <div class="recommend" id="recommendBox"></div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Step 2 &mdash; Choose Your Magnet</h3>
+    <p class="section-desc">Click the freebie you'll offer. Recommended options for your situation are highlighted above.</p>
+    <div class="magnet-grid" id="magnetGrid"></div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Step 3 &mdash; Magnet Details</h3>
+    <p class="section-desc">Name your magnet and write its one-line promise. This is what readers see before they hand over their email.</p>
+    <div class="form-group">
+      <label for="magnetTitle">Magnet title</label>
+      <input type="text" id="magnetTitle" placeholder="e.g. The Lighthouse Letter &mdash; a free Cornsilk Hollow short story" oninput="buildOutput()">
+    </div>
+    <div class="form-group">
+      <label for="magnetPromise">The promise (what they get + the feeling)</label>
+      <textarea id="magnetPromise" placeholder="e.g. A swoony second-chance short story set the summer before the series begins &mdash; the night Maggie almost didn't come home." oninput="buildOutput()"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3 class="section-title">Step 4 &mdash; Your Signup Copy</h3>
+    <p class="section-desc">Paste these straight into your Mailerlite form, landing page, and book back matter. Edit freely.</p>
+    <div id="outputWrap"><p class="empty-state">Fill in the steps above and your copy will appear here.</p></div>
+    <div class="action-bar" id="actionBar" style="display:none">
+      <button class="btn-primary" onclick="copyOutput()">Copy All Copy</button>
+      <button class="btn-secondary" onclick="window.print()">Print Worksheet</button>
+    </div>
+  </div>
+
+  <button class="print-btn" onclick="window.print()">Print This Worksheet</button>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const MAGNETS = [
+  { id: 'starter', title: 'Free Starter Book', desc: 'Give away a full novel (often book 1) to hook readers into a series.', effort: 'low', genres: ['small-town','billionaire','clean','suspense'], needs: 'many' },
+  { id: 'prequel', title: 'Prequel Novella', desc: 'A short, magnet-only story set before your series begins.', effort: 'high', genres: ['romantasy','dark','small-town','suspense'], needs: 'few' },
+  { id: 'epilogue', title: 'Bonus Epilogue / Extended Ending', desc: 'An exclusive "what happened next" for a published book.', effort: 'low', genres: ['small-town','billionaire','romantasy','dark','clean'], needs: 'one' },
+  { id: 'short', title: 'Exclusive Short Story', desc: 'A standalone scene or side-character story readers can\'t get anywhere else.', effort: 'med', genres: ['small-town','billionaire','clean','suspense','romantasy'], needs: 'one' },
+  { id: 'deleted', title: 'Deleted / Alternate Scenes', desc: 'Cut scenes, an alternate POV, or a steamier version of a key chapter.', effort: 'low', genres: ['dark','billionaire','romantasy'], needs: 'few' },
+  { id: 'sampler', title: 'Series Sampler', desc: 'First chapters of several books bundled into one taster.', effort: 'low', genres: ['small-town','billionaire','romantasy','suspense'], needs: 'many' }
+];
+
+let selectedMagnet = null;
+
+function renderMagnets() {
+  const grid = document.getElementById('magnetGrid');
+  const effortLabel = { low: 'Low Effort', med: 'Medium Effort', high: 'More Work' };
+  const effortClass = { low: 'effort-low', med: 'effort-med', high: 'effort-high' };
+  grid.innerHTML = '';
+  MAGNETS.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'magnet-card' + (selectedMagnet === m.id ? ' selected' : '');
+    div.onclick = () => { selectedMagnet = m.id; renderMagnets(); buildOutput(); };
+    div.innerHTML = `<h4>${m.title}</h4><p>${m.desc}</p><span class="effort ${effortClass[m.effort]}">${effortLabel[m.effort]}</span>`;
+    grid.appendChild(div);
+  });
+}
+
+function onGenreChange() { recommend(); buildOutput(); }
+
+function recommend() {
+  const genre = document.getElementById('genre').value;
+  const status = document.getElementById('seriesStatus').value;
+  const box = document.getElementById('recommendBox');
+  if (!genre && !status) { box.style.display = 'none'; return; }
+
+  let picks = MAGNETS.slice();
+  if (genre) picks = picks.filter(m => m.genres.includes(genre));
+  let lead;
+  if (status === 'none') lead = 'a Prequel Novella or Exclusive Short Story — you have no books to give away yet, so the magnet itself is your first impression.';
+  else if (status === 'one') lead = 'a Bonus Epilogue or Exclusive Short Story tied to your published book — low effort, high relevance.';
+  else if (status === 'few') lead = 'a Prequel Novella or Deleted Scenes — you have enough world built to make a magnet-only story worth it.';
+  else if (status === 'many') lead = 'a Free Starter Book or Series Sampler — with a deep catalog, giving away book 1 pays for itself in read-through.';
+  else lead = 'an Exclusive Short Story or Bonus Epilogue to start.';
+
+  box.style.display = 'block';
+  box.innerHTML = `<strong>Recommended for you:</strong> ${lead}` +
+    (picks.length ? `<br><br>Good fits for your genre: ${picks.map(p=>p.title).join(', ')}.` : '');
+}
+
+function buildOutput() {
+  const pen = document.getElementById('penName').value.trim();
+  const genre = document.getElementById('genre').value;
+  const series = document.getElementById('seriesName').value.trim();
+  const title = document.getElementById('magnetTitle').value.trim();
+  const promise = document.getElementById('magnetPromise').value.trim();
+  const wrap = document.getElementById('outputWrap');
+  const bar = document.getElementById('actionBar');
+
+  if (!title && !promise) {
+    wrap.innerHTML = '<p class="empty-state">Fill in the steps above and your copy will appear here.</p>';
+    bar.style.display = 'none';
+    return;
+  }
+
+  const magnetName = title || 'my free story';
+  const promiseText = (promise || 'an exclusive story you won\'t find anywhere else').replace(/\s*\.\s*$/, '');
+  const seriesBit = series ? ` set in the world of ${series}` : '';
+  const penBit = pen ? ` from ${pen}` : '';
+
+  const headline = `Get ${magnetName} &mdash; free.`;
+  const formBody = `${promiseText}${seriesBit}.\n\nJoin the reader list and I'll send it straight to your inbox, plus first word on new releases${penBit}.`;
+  const button = `Send me ${title ? 'the story' : 'my free story'}`;
+  const backMatter = `Want more${penBit}?\n\nGet ${magnetName} free when you join my reader list &mdash; ${promiseText.toLowerCase().replace(/\.$/,'')}.\n\n[ Your Mailerlite signup link here ]`;
+  const confirmLine = `You're in! Check your inbox for ${magnetName}. (If it's not there in a few minutes, peek in spam or promotions and drag it to your inbox so you never miss a release.)`;
+
+  wrap.innerHTML = `<div class="output" id="outputText">` +
+    `<span class="field-label">Form headline</span>${headline}` +
+    `<span class="field-label">Form body text</span>${formBody}` +
+    `<span class="field-label">Button text</span>${button}` +
+    `<span class="field-label">Book back-matter blurb</span>${backMatter}` +
+    `<span class="field-label">Signup confirmation message</span>${confirmLine}` +
+    `</div>`;
+  bar.style.display = 'flex';
+}
+
+function copyOutput() {
+  const el = document.getElementById('outputText');
+  if (!el) return;
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(showToast).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast();
+  });
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+renderMagnets();
+</script>
+</body>
+</html>

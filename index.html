@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mailerlite for Authors | The Invisible Pen</title>
+<style>
+  :root {
+    --coral: #E8735A;
+    --navy: #1a1a2e;
+    --cream: #faf8f5;
+    --gold: #c9a84c;
+    --green: #4a9e6e;
+    --light-coral: #fdf0ed;
+    --light-gold: #fdf8ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+  .header { background: var(--navy); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .header h1 { color: #fff; font-size: 1.4rem; font-weight: 400; }
+  .header .brand { color: var(--coral); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .hero { background: linear-gradient(160deg, var(--navy) 0%, #2a2a44 100%); color: #fff; padding: 56px 24px 64px; text-align: center; }
+  .hero h2 { font-size: 2.2rem; font-weight: 400; margin-bottom: 12px; }
+  .hero .accent { color: var(--coral); }
+  .hero p { max-width: 620px; margin: 0 auto; color: #d8d4cf; font-size: 1.05rem; font-style: italic; }
+  .container { max-width: 940px; margin: 0 auto; padding: 48px 24px 72px; }
+  .intro { text-align: center; margin-bottom: 40px; }
+  .intro h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 8px; }
+  .intro p { color: #666; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+  .lesson-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .lesson-card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e8e4df; border-radius: 12px; padding: 26px 26px 24px; transition: all 0.2s; position: relative; overflow: hidden; }
+  .lesson-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--coral); }
+  .lesson-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(26,26,46,0.12); border-color: var(--coral); }
+  .lesson-num { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--coral); font-weight: bold; margin-bottom: 8px; }
+  .lesson-card h4 { font-size: 1.18rem; color: var(--navy); margin-bottom: 8px; }
+  .lesson-card p { font-size: 0.9rem; color: #666; }
+  .lesson-card .tag { display: inline-block; margin-top: 14px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; background: var(--light-gold); color: #8a6d1b; padding: 3px 10px; border-radius: 4px; }
+  .tag.checklist { background: #e8f5e9; color: #2e7d32; }
+  .tag.builder { background: var(--light-coral); color: var(--coral); }
+  .tag.planner { background: #e3f2fd; color: #1565c0; }
+  .how-to { background: #fff; border: 1px solid #e8e4df; border-radius: 12px; padding: 28px 32px; margin-top: 44px; }
+  .how-to h3 { font-size: 1.2rem; border-bottom: 2px solid var(--coral); padding-bottom: 8px; display: inline-block; margin-bottom: 16px; }
+  .how-to ol { margin-left: 20px; color: #444; }
+  .how-to li { margin-bottom: 8px; font-size: 0.95rem; }
+  .footer { text-align: center; color: #999; font-size: 0.85rem; padding: 32px 24px 48px; }
+  @media (max-width: 680px) {
+    .lesson-grid { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 1.7rem; }
+    .header { padding: 16px 20px; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">The Invisible Pen</div>
+  <h1>Mailerlite for Authors</h1>
+</div>
+
+<div class="hero">
+  <h2>Mailerlite <span class="accent">for Authors</span></h2>
+  <p>Your newsletter is the one audience no algorithm can take away from you. This workbook walks you from zero to a working reader list &mdash; one worksheet at a time.</p>
+</div>
+
+<div class="container">
+  <div class="intro">
+    <h3>The Worksheets</h3>
+    <p>Work through these in order, or jump to the one you need. Everything saves to a printable page &mdash; no login, no software to install. Fill them in, print or screenshot, and build straight from your answers.</p>
+  </div>
+
+  <div class="lesson-grid">
+    <a class="lesson-card" href="01-newsletter-readiness-checklist.html">
+      <div class="lesson-num">Lesson 1</div>
+      <h4>Newsletter Readiness Checklist</h4>
+      <p>Before you send a single email, find out whether your author list is set up to grow &mdash; and what to fix first.</p>
+      <span class="tag checklist">Scored Checklist</span>
+    </a>
+
+    <a class="lesson-card" href="02-reader-magnet-planner.html">
+      <div class="lesson-num">Lesson 2</div>
+      <h4>Reader Magnet Planner</h4>
+      <p>Choose the freebie that actually converts for your genre, then generate signup-form copy you can paste straight into Mailerlite.</p>
+      <span class="tag builder">Planner + Copy Generator</span>
+    </a>
+
+    <a class="lesson-card" href="03-list-architecture-builder.html">
+      <div class="lesson-num">Lesson 3</div>
+      <h4>Groups &amp; Segments Blueprint</h4>
+      <p>Design how subscribers are organized &mdash; by pen name, series, and source &mdash; so your list stays useful as it grows.</p>
+      <span class="tag planner">Interactive Builder</span>
+    </a>
+
+    <a class="lesson-card" href="04-welcome-sequence-builder.html">
+      <div class="lesson-num">Lesson 4</div>
+      <h4>Welcome Sequence Builder</h4>
+      <p>Write the 4-email automation that greets every new reader. Editable templates you can copy into Mailerlite automations.</p>
+      <span class="tag builder">Email Builder</span>
+    </a>
+
+    <a class="lesson-card" href="05-newsletter-content-calendar.html">
+      <div class="lesson-num">Lesson 5</div>
+      <h4>Content Calendar &amp; Subject Line Lab</h4>
+      <p>Plan a month of newsletters that readers open, and pressure-test your subject lines before you hit send.</p>
+      <span class="tag planner">Planner + Tester</span>
+    </a>
+
+    <a class="lesson-card" href="06-deliverability-checklist.html">
+      <div class="lesson-num">Lesson 6</div>
+      <h4>Deliverability &amp; List Health Check</h4>
+      <p>Stop landing in spam. Score your sending habits and get a personalized clean-up plan to protect your open rates.</p>
+      <span class="tag checklist">Scored Checklist</span>
+    </a>
+  </div>
+
+  <div class="how-to">
+    <h3>How to Use These Worksheets</h3>
+    <ol>
+      <li>Click any worksheet above to open it &mdash; it runs right in your browser.</li>
+      <li>Fill in your answers. Scores, plans, and copy update automatically as you type.</li>
+      <li>Use the <strong>Copy</strong> buttons to grab ready-made text, or <strong>Print This Worksheet</strong> to save a PDF for your records.</li>
+      <li>Nothing is stored online and nothing is sent anywhere &mdash; these are private working tools, just for you.</li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    The Invisible Pen &mdash; Mailerlite for Authors &middot; A Clark Publishing House class
+  </div>
+</div>
+
+</body>
+</html>

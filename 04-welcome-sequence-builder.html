@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Sequence Builder | The Invisible Pen</title>
+<style>
+  :root {
+    --coral: #E8735A; --navy: #1a1a2e; --cream: #faf8f5; --gold: #c9a84c;
+    --green: #4a9e6e; --yellow: #d4a843; --red: #c0392b;
+    --light-coral: #fdf0ed; --light-gold: #fdf8ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Georgia', serif; background: var(--cream); color: var(--navy); line-height: 1.6; }
+  .header { background: var(--navy); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .header h1 { color: #fff; font-size: 1.4rem; font-weight: 400; }
+  .header .brand { color: var(--coral); font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .nav-back { display: block; max-width: 820px; margin: 16px auto -8px; padding: 0 24px; }
+  .nav-back a { color: var(--coral); text-decoration: none; font-size: 0.85rem; }
+  .nav-back a:hover { text-decoration: underline; }
+  .container { max-width: 820px; margin: 0 auto; padding: 24px 24px 60px; }
+  .page-title { font-size: 1.8rem; color: var(--navy); margin-bottom: 6px; }
+  .page-subtitle { color: var(--coral); font-size: 1rem; margin-bottom: 24px; font-style: italic; }
+  .section { background: #fff; border-radius: 10px; padding: 28px 32px; margin-bottom: 24px; border: 1px solid #e8e4df; }
+  .section-title { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; border-bottom: 2px solid var(--coral); padding-bottom: 8px; display: inline-block; }
+  .section-desc { font-size: 0.9rem; color: #666; margin: 10px 0 18px; }
+  .vars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vars-grid label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 6px; }
+  .vars-grid input { width: 100%; padding: 10px 12px; border: 2px solid #e8e4df; border-radius: 6px; font-size: 0.95rem; font-family: inherit; }
+  .vars-grid input:focus { outline: none; border-color: var(--coral); }
+  .email-card { border: 1px solid #e8e4df; border-radius: 10px; margin-bottom: 18px; overflow: hidden; }
+  .email-head { background: var(--light-coral); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+  .email-head .meta { display: flex; align-items: center; gap: 12px; }
+  .email-head .num { background: var(--coral); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
+  .email-head h4 { font-size: 1.02rem; }
+  .email-head .timing { font-size: 0.75rem; color: var(--coral); text-transform: uppercase; letter-spacing: 1px; }
+  .email-head .toggle { color: #999; font-size: 0.9rem; }
+  .email-body { padding: 18px 20px; display: none; }
+  .email-body.open { display: block; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--coral); margin-bottom: 5px; }
+  .field input, .field textarea { width: 100%; padding: 10px 12px; border: 2px solid #e8e4df; border-radius: 6px; font-size: 0.95rem; font-family: inherit; line-height: 1.6; background: #fff; }
+  .field textarea { resize: vertical; min-height: 150px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--coral); }
+  .purpose { font-size: 0.85rem; color: #777; font-style: italic; margin-bottom: 14px; background: var(--light-gold); padding: 10px 14px; border-radius: 6px; border-left: 3px solid var(--gold); }
+  .email-actions { display: flex; gap: 8px; }
+  .btn-mini { padding: 8px 16px; background: var(--navy); color: #fff; border: none; border-radius: 5px; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+  .btn-mini:hover { background: #2a2a44; }
+  .btn-mini.ghost { background: #fff; color: var(--navy); border: 2px solid #e8e4df; }
+  .btn-mini.ghost:hover { border-color: var(--coral); }
+  .var-hint { font-size: 0.78rem; color: #999; margin-top: 6px; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #fff; padding: 12px 24px; border-radius: 6px; font-size: 0.9rem; transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 100; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .print-btn { display: block; margin: 8px auto 0; padding: 14px 40px; background: var(--coral); color: #fff; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .print-btn:hover { background: #d4604a; }
+  .copyall-btn { display: block; margin: 0 auto 20px; padding: 12px 32px; background: var(--navy); color: #fff; border: none; border-radius: 6px; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+  @media print {
+    .header { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-btn, .nav-back, .email-actions, .copyall-btn { display: none; }
+    .email-body { display: block !important; }
+    .email-head .toggle { display: none; }
+    body { background: #fff; }
+    .section, .email-card { break-inside: avoid; border: 1px solid #ccc; }
+    .toast { display: none; }
+  }
+  @media (max-width: 600px) {
+    .vars-grid { grid-template-columns: 1fr; }
+    .header { padding: 16px 20px; flex-direction: column; gap: 6px; }
+    .container { padding: 20px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">The Invisible Pen</div>
+  <h1>Mailerlite for Authors</h1>
+</div>
+<div class="nav-back"><a href="index.html">&larr; All worksheets</a></div>
+
+<div class="container">
+  <h2 class="page-title">Welcome Sequence Builder</h2>
+  <p class="page-subtitle">Lesson 4 Worksheet &mdash; The 4-email automation that turns a new subscriber into a reader. Edit the drafts, then copy each into a Mailerlite automation.</p>
+
+  <div class="section">
+    <h3 class="section-title">Your Details</h3>
+    <p class="section-desc">Fill these in once and they drop into every email below. Edit, then expand each email to fine-tune.</p>
+    <div class="vars-grid">
+      <div><label>Pen name</label><input type="text" id="v-pen" placeholder="e.g. Constance Ruth Clark" oninput="applyVars()"></div>
+      <div><label>Reader magnet title</label><input type="text" id="v-magnet" placeholder="e.g. The Lighthouse Letter" oninput="applyVars()"></div>
+      <div><label>Series / world name</label><input type="text" id="v-series" placeholder="e.g. Cornsilk Hollow" oninput="applyVars()"></div>
+      <div><label>Your best book to recommend</label><input type="text" id="v-book" placeholder="e.g. The Summer We Stayed" oninput="applyVars()"></div>
+    </div>
+    <p class="var-hint">Tip: Mailerlite also has a personalization tag for first names &mdash; the drafts below use <strong>{$name}</strong>, which Mailerlite fills in automatically.</p>
+  </div>
+
+  <div id="emailContainer"></div>
+
+  <button class="copyall-btn" onclick="copyAll()">Copy Entire Sequence</button>
+  <button class="print-btn" onclick="window.print()">Print This Worksheet</button>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const EMAILS = [
+  {
+    timing: 'Immediately',
+    title: 'Email 1 — Deliver the Goods',
+    purpose: 'Send instantly when they join. One job: hand over the magnet and confirm they\'re in the right place. People are most engaged in this first minute — don\'t make them wait.',
+    subject: 'Here\'s {{MAGNET}} — as promised',
+    body: `Hi {$name},\n\nWelcome — and thank you. Here's {{MAGNET}}, just for you:\n\n👉 [ DOWNLOAD LINK HERE ]\n\n(Having trouble? Just reply to this email and I'll sort it out personally.)\n\nI'm {{PEN}}, and you'll hear from me roughly once or twice a month — new releases, the occasional behind-the-scenes peek, and the odd reader freebie. No spam, ever, and you can leave any time.\n\nGo enjoy your story.\n\n{{PEN}}\n\nP.S. Add this address to your contacts so my emails don't get lost — I'd hate for you to miss a release.`
+  },
+  {
+    timing: 'Day 2',
+    title: 'Email 2 — Who Am I',
+    purpose: 'A short, warm introduction. Build the relationship. Tell them what you write and what to expect — no selling yet.',
+    subject: 'A little about me (and what you just signed up for)',
+    body: `Hi {$name},\n\nDid you get {{MAGNET}} okay? If not, just hit reply.\n\nSince we're going to be email pen-pals, here's the quick version of me: I write {{SERIES_OR_GENRE}}, the kind of story you sink into after a long day. Swoony, a little escapist, always a happy ending.\n\nHere's what landing on my list gets you:\n• First word — and often the best price — on every new release\n• Reader-only extras: bonus scenes, deleted chapters, the occasional freebie\n• Zero spam. Just stories.\n\nReply and tell me — what are you reading right now? I read every single one.\n\n{{PEN}}`
+  },
+  {
+    timing: 'Day 4',
+    title: 'Email 3 — Give Them More to Read',
+    purpose: 'They liked the free story — now point them to your best book. This is a soft recommendation, framed as "if you enjoyed that, you\'ll love this."',
+    subject: 'If you liked {{MAGNET}}, start here',
+    body: `Hi {$name},\n\nHope you loved {{MAGNET}}. If it left you wanting more, here's where I'd send you next:\n\n📖 {{BOOK}}\n\n[ one or two lines on the hook — the promise, the feeling, the trope ]\n\n👉 [ BUY / READ LINK HERE ]\n\nIt's the one readers email me about most, so I think it's a safe bet for you too.\n\nHappy reading,\n{{PEN}}\n\nP.S. In Kindle Unlimited? It's free to read there.`
+  },
+  {
+    timing: 'Day 7',
+    title: 'Email 4 — Set Expectations & Belong',
+    purpose: 'Close the welcome. Make them feel like an insider, point to where the community lives, and set the rhythm so future emails feel expected, not random.',
+    subject: 'You\'re officially one of us 💛',
+    body: `Hi {$name},\n\nThat's the end of my little welcome tour — from here you'll just hear from me when I've got something worth your time: a new release, a sale, a behind-the-scenes story, or a freebie.\n\nA few ways to stay close in between:\n• Follow me on [ your main platform ] for daily-ish updates\n• Reply any time — yes, these reach a real person\n• Watch for my next email; {{NEXT_TEASE}}\n\nThank you for being here. Readers like you are the whole reason I get to do this.\n\nUntil next time,\n{{PEN}}`
+  }
+];
+
+const state = EMAILS.map(e => ({ subject: e.subject, body: e.body }));
+
+function render() {
+  const c = document.getElementById('emailContainer');
+  c.innerHTML = '';
+  EMAILS.forEach((e, i) => {
+    const card = document.createElement('div');
+    card.className = 'email-card';
+    card.innerHTML = `
+      <div class="email-head" onclick="toggle(${i})">
+        <div class="meta">
+          <span class="num">${i+1}</span>
+          <div><h4>${e.title}</h4><span class="timing">Sends ${e.timing}</span></div>
+        </div>
+        <span class="toggle" id="tg-${i}">${i===0?'Hide ▲':'Show ▼'}</span>
+      </div>
+      <div class="email-body ${i===0?'open':''}" id="eb-${i}">
+        <div class="purpose">${e.purpose}</div>
+        <div class="field"><label>Subject line</label><input type="text" id="subj-${i}" oninput="state[${i}].subject=this.value" value=""></div>
+        <div class="field"><label>Email body</label><textarea id="body-${i}" oninput="state[${i}].body=this.value"></textarea></div>
+        <div class="email-actions">
+          <button class="btn-mini" onclick="copyEmail(${i})">Copy This Email</button>
+          <button class="btn-mini ghost" onclick="resetEmail(${i})">Reset to Template</button>
+        </div>
+      </div>`;
+    c.appendChild(card);
+  });
+  EMAILS.forEach((e, i) => {
+    document.getElementById('subj-' + i).value = state[i].subject;
+    document.getElementById('body-' + i).value = state[i].body;
+  });
+}
+
+function toggle(i) {
+  const body = document.getElementById('eb-' + i);
+  const tg = document.getElementById('tg-' + i);
+  const open = body.classList.toggle('open');
+  tg.textContent = open ? 'Hide ▲' : 'Show ▼';
+}
+
+function fill(str, vars) {
+  return str
+    .replace(/\{\{MAGNET\}\}/g, vars.magnet || 'your free story')
+    .replace(/\{\{PEN\}\}/g, vars.pen || '[Your pen name]')
+    .replace(/\{\{BOOK\}\}/g, vars.book || '[your recommended book]')
+    .replace(/\{\{SERIES_OR_GENRE\}\}/g, vars.series ? vars.series + ' stories' : 'the kind of romance you fall into')
+    .replace(/\{\{NEXT_TEASE\}\}/g, vars.series ? `there's more brewing in ${vars.series}` : 'I\'ve got something brewing')
+    .replace(/\{\{SERIES\}\}/g, vars.series || 'my world');
+}
+
+function applyVars() {
+  const vars = {
+    pen: document.getElementById('v-pen').value.trim(),
+    magnet: document.getElementById('v-magnet').value.trim(),
+    series: document.getElementById('v-series').value.trim(),
+    book: document.getElementById('v-book').value.trim(),
+  };
+  EMAILS.forEach((e, i) => {
+    state[i].subject = fill(e.subject, vars);
+    state[i].body = fill(e.body, vars);
+    document.getElementById('subj-' + i).value = state[i].subject;
+    document.getElementById('body-' + i).value = state[i].body;
+  });
+}
+
+function resetEmail(i) {
+  const vars = {
+    pen: document.getElementById('v-pen').value.trim(),
+    magnet: document.getElementById('v-magnet').value.trim(),
+    series: document.getElementById('v-series').value.trim(),
+    book: document.getElementById('v-book').value.trim(),
+  };
+  state[i].subject = fill(EMAILS[i].subject, vars);
+  state[i].body = fill(EMAILS[i].body, vars);
+  document.getElementById('subj-' + i).value = state[i].subject;
+  document.getElementById('body-' + i).value = state[i].body;
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(showToast).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta); showToast();
+  });
+}
+
+function copyEmail(i) {
+  copyText(`SUBJECT: ${state[i].subject}\n\n${state[i].body}`);
+}
+
+function copyAll() {
+  let out = '';
+  EMAILS.forEach((e, i) => {
+    out += `═══ ${e.title.toUpperCase()} — sends ${e.timing} ═══\n\nSUBJECT: ${state[i].subject}\n\n${state[i].body}\n\n\n`;
+  });
+  copyText(out.trim());
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+render();
+</script>
+</body>
+</html>
