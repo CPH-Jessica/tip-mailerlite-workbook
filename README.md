@@ -19,6 +19,7 @@ copy, or print to PDF.
 | 4 | `04-welcome-sequence-builder.html` | Editable 4-email welcome automation with copy buttons |
 | 5 | `05-newsletter-content-calendar.html` | Monthly content planner + subject-line scorer |
 | 6 | `06-deliverability-checklist.html` | Scored list-health check + clean-up plan |
+| 7 | `07-campaign-template-builder.html` | Plug-and-play campaign builder (New Release / Sale / Monthly Update / Re-engagement) with copy-to-clipboard output |
 
 ## Updating
 
